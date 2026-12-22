@@ -1,0 +1,17 @@
+services:
+  erd-studio:
+    build: .
+    container_name: erd-studio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - erd_studio_data:/data
+    environment:
+      ERD_DATA_DIR: /data
+      ERD_HOST: 0.0.0.0
+      ERD_PORT: "8081"
+
+volumes:
+  erd_studio_data:
+    name: erd_studio_data
